@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jira to Azure DevOps Migration Tool</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Jira &rarr; Azure DevOps Migration</h1>
+      <p class="subtitle">
+        Enter your credentials below. They're used only for this request and are never stored or logged.
+      </p>
+    </header>
+
+    <form id="migration-form">
+      <fieldset>
+        <legend>Jira</legend>
+
+        <label for="jira_base_url">Base URL</label>
+        <input type="url" id="jira_base_url" placeholder="https://yourcompany.atlassian.net" required />
+
+        <label for="jira_email">Account Email</label>
+        <input type="email" id="jira_email" placeholder="you@company.com" required />
+
+        <label for="jira_api_token">API Token</label>
+        <input type="password" id="jira_api_token" placeholder="Jira API token" required />
+
+        <label for="jira_project_key">Project Key</label>
+        <input type="text" id="jira_project_key" placeholder="PROJ" required />
+
+        <label for="jira_jql">Custom JQL (optional)</label>
+        <input type="text" id="jira_jql" placeholder="Leave blank to migrate the whole project" />
+
+        <label for="jira_max_results">Max issues to fetch</label>
+        <input type="number" id="jira_max_results" value="50" min="1" max="200" />
+      </fieldset>
+
+      <fieldset>
+        <legend>Azure DevOps</legend>
+
+        <label for="ado_org">Organization</label>
+        <input type="text" id="ado_org" placeholder="your-org-name" required />
+
+        <label for="ado_project">Project</label>
+        <input type="text" id="ado_project" placeholder="your-project-name" required />
+
+        <label for="ado_pat">Personal Access Token</label>
+        <input type="password" id="ado_pat" placeholder="PAT with Work Items Read & Write scope" required />
+      </fieldset>
+
+      <div class="actions">
+        <button type="button" id="preview-btn">Preview Jira Issues</button>
+        <label class="checkbox-label">
+          <input type="checkbox" id="dry_run" />
+          Dry run (map issues but don't create them in Azure DevOps)
+        </label>
+        <button type="submit" id="migrate-btn">Run Migration</button>
+      </div>
+    </form>
+
+    <section id="status-section" class="hidden">
+      <h2>Status</h2>
+      <div id="status-message"></div>
+      <div id="loader" class="hidden">Working&hellip;</div>
+    </section>
+
+    <section id="results-section" class="hidden">
+      <h2>Results</h2>
+      <div id="summary"></div>
+      <table id="results-table">
+        <thead>
+          <tr>
+            <th>Jira Key</th>
+            <th>Summary</th>
+            <th>Status</th>
+            <th>Azure Work Item</th>
+          </tr>
+        </thead>
+        <tbody id="results-body"></tbody>
+      </table>
+    </section>
+  </div>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
